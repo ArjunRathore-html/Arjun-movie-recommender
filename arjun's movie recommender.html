@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Educational Movie Recommender</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f8ff;
+      padding: 30px;
+    }
+    select, button {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    #result {
+      margin-top: 20px;
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎓 Educational Movie Recommender 🎬</h1>
+
+  <p>Select your favorite school subject:</p>
+  <select id="subject">
+    <option value="">--Choose a Subject--</option>
+    <option value="science">Science</option>
+    <option value="math">Mathematics</option>
+    <option value="history">History</option>
+    <option value="social">Social Science</option>
+    <option value="english">English</option>
+  </select>
+
+  <br><br>
+  <button onclick="showMovies()">Show Recommended Movies</button>
+
+  <div id="result"></div>
+
+  <script>
+    function showMovies() {
+      var subject = document.getElementById("subject").value;
+      var result = document.getElementById("result");
+
+      var movies = {
+        science: ["🔬 October Sky", "🧠 The Theory of Everything", "🚀 Hidden Figures"],
+        math: ["📐 A Beautiful Mind", "📊 The Man Who Knew Infinity", "📘 Hidden Figures"],
+        history: ["📜 Gandhi", "📚 The Book Thief", "🏛️ Lincoln"],
+        social: ["💡 The Boy Who Harnessed the Wind", "🎓 He Named Me Malala", "🌍 Hotel Rwanda"],
+        english: ["📝 Dead Poets Society", "📖 Freedom Writers", "🗣️ The Great Debaters"]
+      };
+
+      if (subject === "") {
+        result.innerHTML = "<p style='color:red;'>Please select a subject.</p>";
+      } else {
+        var list = "<h3>Recommended Movies:</h3><ul>";
+        movies[subject].forEach(function(movie) {
+          list += "<li>" + movie + "</li>";
+        });
+        list += "</ul>";
+        result.innerHTML = list;
+      }
+    }
+  </script>
+
+</body>
+</html>
